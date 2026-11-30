@@ -64,6 +64,8 @@ Android build daemon to run on Java 25.
   common fluent appearance and sizing methods currently implemented by both
   platforms. Their contracts cover the shared surface, not every desktop-only
   property. Platform adapters must still verify visual effects and lifecycle.
+  Input props include background, border, padding, width and height limits;
+  native adapters apply these values to their respective controls.
 - `LayoutPropsContract<P>`, `RowPropsContract<P>`, `ColumnPropsContract<P>`, and
   `ContainerPropsContract<P>`: common spacing, sizing, alignment and click methods.
 
