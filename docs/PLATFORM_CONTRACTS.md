@@ -57,6 +57,15 @@ Android build daemon to run on Java 25.
 - `ScreenComponentContract<C>`: screen composition and lifecycle without a
   native toolkit type.
 - `ScreenLifecycle`: platform-neutral mount and destroy lifecycle.
+- `TextPropsContract<P>`: shared fluent text styling methods and reactive
+  overloads. Both desktop and Android implementations must compile against it;
+  each renderer still needs behavior tests for state changes and disposal.
+- `ButtonPropsContract<P>`, `ImagePropsContract<P>`, and `InputPropsContract<P>`:
+  common fluent appearance and sizing methods currently implemented by both
+  platforms. Their contracts cover the shared surface, not every desktop-only
+  property. Platform adapters must still verify visual effects and lifecycle.
+- `LayoutPropsContract<P>`, `RowPropsContract<P>`, `ColumnPropsContract<P>`, and
+  `ContainerPropsContract<P>`: common spacing, sizing, alignment and click methods.
 
 Component contracts deliberately do not expose JavaFX `Node`, Android `View`,
 bridge identifiers or native children. Those details remain in each platform
