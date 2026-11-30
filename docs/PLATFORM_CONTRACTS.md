@@ -66,6 +66,8 @@ Android build daemon to run on Java 25.
   property. Platform adapters must still verify visual effects and lifecycle.
   Input props include background, border, padding, width and height limits;
   native adapters apply these values to their respective controls.
+- `SelectPropsContract<P>`: shared search, sizing, background, border and padding
+  methods. Selection value types and native popup behavior remain platform APIs.
 - `LayoutPropsContract<P>`, `RowPropsContract<P>`, `ColumnPropsContract<P>`, and
   `ContainerPropsContract<P>`: common spacing, sizing, bounds, alignment and click
   methods. Container props also expose theme backgrounds and resource images.
