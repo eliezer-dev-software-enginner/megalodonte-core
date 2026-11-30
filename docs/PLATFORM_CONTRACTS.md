@@ -67,7 +67,8 @@ Android build daemon to run on Java 25.
   Input props include background, border, padding, width and height limits;
   native adapters apply these values to their respective controls.
 - `LayoutPropsContract<P>`, `RowPropsContract<P>`, `ColumnPropsContract<P>`, and
-  `ContainerPropsContract<P>`: common spacing, sizing, alignment and click methods.
+  `ContainerPropsContract<P>`: common spacing, sizing, bounds, alignment and click
+  methods. Container props also expose theme backgrounds and resource images.
 
 Component contracts deliberately do not expose JavaFX `Node`, Android `View`,
 bridge identifiers or native children. Those details remain in each platform
