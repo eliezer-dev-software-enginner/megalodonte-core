@@ -68,6 +68,8 @@ Android build daemon to run on Java 25.
   native adapters apply these values to their respective controls.
 - `SelectPropsContract<P>`: shared search, sizing, background, border and padding
   methods. Selection value types and native popup behavior remain platform APIs.
+- `DatePickerPropsContract<P>`: shared date formatting, optional `LocalDate` state,
+  editability, dimensions and appearance. Native date dialogs remain adapters.
 - `LayoutPropsContract<P>`, `RowPropsContract<P>`, `ColumnPropsContract<P>`, and
   `ContainerPropsContract<P>`: common spacing, sizing, bounds, alignment and click
   methods. Container props also expose theme backgrounds and resource images.
