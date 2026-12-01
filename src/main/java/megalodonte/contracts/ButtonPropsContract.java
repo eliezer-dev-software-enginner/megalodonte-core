@@ -27,4 +27,5 @@ public interface ButtonPropsContract<P> {
     P filled();
     P outlined();
     P text();
+    P iconOnRight();
 }
