@@ -72,6 +72,8 @@ Android build daemon to run on Java 25.
   editability, dimensions and appearance. Native date dialogs remain adapters.
 - `CardPropsContract<P>`: shared one-child card sizing, border, background and
   padding. Elevation and hover feedback belong to native renderers.
+- `CanvaPropsContract<P>`: shared free-positioned surface dimensions, click,
+  background and border. Child coordinates are interpreted in platform units.
 - `LayoutPropsContract<P>`, `RowPropsContract<P>`, `ColumnPropsContract<P>`, and
   `ContainerPropsContract<P>`: common spacing, sizing, bounds, alignment and click
   methods. Container props also expose theme backgrounds and resource images.
