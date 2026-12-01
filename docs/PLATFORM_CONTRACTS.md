@@ -76,6 +76,8 @@ Android build daemon to run on Java 25.
   background and border. Child coordinates are interpreted in platform units.
 - `FlowRowPropsContract<P>` and `GridFlowPropsContract<P>`: shared wrapping row
   spacing/alignment and fixed-cell grid sizing/alignment.
+- `SimpleTablePropsContract<P>`: shared table bounds, header, row, selection,
+  focus, separator and border colors. Column extraction stays typed per backend.
 - `LayoutPropsContract<P>`, `RowPropsContract<P>`, `ColumnPropsContract<P>`, and
   `ContainerPropsContract<P>`: common spacing, sizing, bounds, alignment and click
   methods. Container props also expose theme backgrounds and resource images.
