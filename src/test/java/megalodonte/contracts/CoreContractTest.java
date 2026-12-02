@@ -84,6 +84,15 @@ public final class CoreContractTest {
         require(reference.current().equals("component"), "Shared Ref contract must expose the bound component");
         ScreenComponentContract<String> screen = () -> "screen";
         require(screen.render().equals("screen"), "Shared screen contract must expose its component tree");
+        MenuBarPropsContract<?> menuBarProps = new MenuBarPropsContract<MenuBarPropsContract<?>>() {
+            @Override public MenuBarPropsContract<?> paddingAll(int units) { return this; }
+            @Override public MenuBarPropsContract<?> paddingTop(int units) { return this; }
+            @Override public MenuBarPropsContract<?> paddingRight(int units) { return this; }
+            @Override public MenuBarPropsContract<?> paddingDown(int units) { return this; }
+            @Override public MenuBarPropsContract<?> paddingLeft(int units) { return this; }
+        };
+        require(menuBarProps.paddingLeft(0) == menuBarProps,
+                "Shared MenuBar props must preserve the fluent platform contract");
         ScaleProvider.setDetector(() -> 2.0);
         require(new ThemeTypography(18,16,14,12).body() == 28, "Shared tokens must use platform scale");
         ScaleProvider.setScale(1.0);
