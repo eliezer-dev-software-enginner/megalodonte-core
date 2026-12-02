@@ -6,5 +6,6 @@ public interface ContainerPropsContract<P> extends LayoutPropsContract<P> {
     P bgImage(String path);
     P themeBackground();
     P themeSurface();
+    P fillWidth();
     P fillHeight();
 }

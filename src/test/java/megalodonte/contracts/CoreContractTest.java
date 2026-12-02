@@ -93,6 +93,8 @@ public final class CoreContractTest {
         };
         require(menuBarProps.paddingLeft(0) == menuBarProps,
                 "Shared MenuBar props must preserve the fluent platform contract");
+        require(ContainerPropsContract.class.getMethod("fillWidth").getReturnType() == Object.class,
+                "Shared Container props must expose explicit horizontal filling");
         ScaleProvider.setDetector(() -> 2.0);
         require(new ThemeTypography(18,16,14,12).body() == 28, "Shared tokens must use platform scale");
         ScaleProvider.setScale(1.0);
