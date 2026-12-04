@@ -1,6 +1,7 @@
 plugins { `java-library`; `maven-publish` }
-group = "megalodonte"
-version = "1.0.0-beta"
+val jitpackBuild = System.getenv("JITPACK") == "true"
+group = if (jitpackBuild) System.getenv("GROUP") else "megalodonte"
+version = if (jitpackBuild) System.getenv("VERSION") else "1.0.0-beta"
 java {
     toolchain { languageVersion.set(JavaLanguageVersion.of(25)) }
     withSourcesJar()
