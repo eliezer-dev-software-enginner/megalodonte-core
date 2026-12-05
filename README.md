@@ -18,7 +18,7 @@ The `check` task runs the contract test and verifies the platform import and byt
 
 ```kotlin
 repositories { mavenCentral(); maven { url = uri("https://jitpack.io") } }
-dependencies { implementation("com.github.eliezer-dev-software-enginner:megalodonte-core:0.0.0") }
+dependencies { implementation("com.github.eliezer-dev-software-enginner:megalodonte-core:0.0.1") }
 ```
 
 `publishToMavenLocal` remains available for ecosystem development; local consumers use `megalodonte:megalodonte-core:1.0.0-beta`.
