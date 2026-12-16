@@ -119,6 +119,17 @@ public final class CoreContractTest {
         FakeShapeProps shape = new FakeShapeProps().bgColor("#EEF2F7").borderRadius(14).bgGradient("#FFF", "#000");
         require(shape.getBgColor().equals("#EEF2F7") && shape.getBorderRadius() == 14 && shape.hasBgGradient(),
                 "Shape props must keep fill, radius and gradient");
+        List<String> visited = new ArrayList<>();
+        ScreenContextContract screenContext = new ScreenContextContract() {
+            @Override public void navigate(String path) { visited.add(path); }
+            @Override public void navigateAndCloseOthers(String path) { visited.clear(); visited.add(path); }
+            @Override public java.util.Map<String, String> getParams() { return java.util.Map.of("id", "42"); }
+        };
+        screenContext.navigate("HOME");
+        screenContext.navigate("DETAILS/42");
+        screenContext.navigateAndCloseOthers("SYNC");
+        require(visited.equals(List.of("SYNC")) && screenContext.getParams().get("id").equals("42"),
+                "Screen context contract must expose navigation and route params");
         RefContract<String> reference = new RefContract<>() {
             private String current;
             @Override public String current() { return current; }
