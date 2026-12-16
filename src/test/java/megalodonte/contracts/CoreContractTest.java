@@ -68,6 +68,23 @@ public final class CoreContractTest {
         require(conditional.activeContent().equals(List.of("no")), "False branch must be selected");
         visible.set(true);
         require(conditional.activeContent().equals(List.of("yes")), "True branch must be selected");
+        final class FakeClickable implements ClickableContract<String, FakeClickable> {
+            Runnable action; boolean enabled = true;
+            @Override public String content() { return "icon"; }
+            @Override public FakeClickable onClick(Runnable value) { action = value; return this; }
+            @Override public void setOnClick(Runnable value) { action = value; }
+            @Override public Runnable getOnClick() { return action; }
+            @Override public void setEnabled(boolean value) { enabled = value; }
+            @Override public boolean isEnabled() { return enabled; }
+        }
+        int[] clicks = {0};
+        FakeClickable clickable = new FakeClickable().onClick(() -> clicks[0]++);
+        clickable.performClick();
+        clickable.setEnabled(false);
+        clickable.performClick();
+        require(clicks[0] == 1 && clickable.content().equals("icon"),
+                "Clickable must run its callback only while enabled");
+        new FakeClickable().performClick();
         RefContract<String> reference = new RefContract<>() {
             private String current;
             @Override public String current() { return current; }
