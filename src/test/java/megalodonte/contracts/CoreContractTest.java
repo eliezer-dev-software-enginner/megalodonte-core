@@ -85,6 +85,24 @@ public final class CoreContractTest {
         require(clicks[0] == 1 && clickable.content().equals("icon"),
                 "Clickable must run its callback only while enabled");
         new FakeClickable().performClick();
+        final class FakeGradientProps implements GradientBackgroundContract<FakeGradientProps> {
+            megalodonte.common_platform.LinearGradient gradient;
+            @Override public FakeGradientProps bgGradient(megalodonte.common_platform.LinearGradient value) { gradient = value; return this; }
+            @Override public megalodonte.common_platform.LinearGradient getBgGradient() { return gradient; }
+        }
+        FakeGradientProps gradientProps = new FakeGradientProps();
+        require(!gradientProps.hasBgGradient(), "Props start without a gradient");
+        gradientProps.bgGradient(-90, "#07529B", "#00345F");
+        require(gradientProps.hasBgGradient() && gradientProps.getBgGradient().angle() == 270
+                        && gradientProps.getBgGradient().colors().equals(List.of("#07529B", "#00345F"))
+                        && gradientProps.getBgGradient().equals(megalodonte.common_platform.LinearGradient.vertical("#07529B", "#00345F")),
+                "Gradient must normalize its angle and keep its colors");
+        boolean rejected = false;
+        try { megalodonte.common_platform.LinearGradient.of(30, "#000", "#FFF"); } catch (IllegalArgumentException expected) { rejected = true; }
+        require(rejected, "Gradient angle must be a multiple of 45");
+        rejected = false;
+        try { megalodonte.common_platform.LinearGradient.horizontal("#000"); } catch (IllegalArgumentException expected) { rejected = true; }
+        require(rejected, "Gradient needs at least two colors");
         RefContract<String> reference = new RefContract<>() {
             private String current;
             @Override public String current() { return current; }
