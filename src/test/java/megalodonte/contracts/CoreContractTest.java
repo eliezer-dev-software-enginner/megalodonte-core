@@ -103,6 +103,22 @@ public final class CoreContractTest {
         rejected = false;
         try { megalodonte.common_platform.LinearGradient.horizontal("#000"); } catch (IllegalArgumentException expected) { rejected = true; }
         require(rejected, "Gradient needs at least two colors");
+        final class FakeShapeProps implements ShapePropsContract<FakeShapeProps> {
+            String bg, border; int width, radius; megalodonte.common_platform.LinearGradient gradient;
+            @Override public FakeShapeProps bgColor(String value) { bg = value; return this; }
+            @Override public FakeShapeProps borderColor(String value) { border = value; return this; }
+            @Override public FakeShapeProps borderWidth(int value) { width = value; return this; }
+            @Override public FakeShapeProps borderRadius(int value) { radius = value; return this; }
+            @Override public FakeShapeProps bgGradient(megalodonte.common_platform.LinearGradient value) { gradient = value; return this; }
+            @Override public megalodonte.common_platform.LinearGradient getBgGradient() { return gradient; }
+            @Override public String getBgColor() { return bg; }
+            @Override public String getBorderColor() { return border; }
+            @Override public int getBorderWidth() { return width; }
+            @Override public int getBorderRadius() { return radius; }
+        }
+        FakeShapeProps shape = new FakeShapeProps().bgColor("#EEF2F7").borderRadius(14).bgGradient("#FFF", "#000");
+        require(shape.getBgColor().equals("#EEF2F7") && shape.getBorderRadius() == 14 && shape.hasBgGradient(),
+                "Shape props must keep fill, radius and gradient");
         RefContract<String> reference = new RefContract<>() {
             private String current;
             @Override public String current() { return current; }
