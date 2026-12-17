@@ -11,6 +11,8 @@ public interface CardPropsContract<P> {
     P borderColor(String color);
     P borderWidth(int width);
     P borderRadius(int radius);
+    /** Shadow depth in dp/px; 0 draws a flat card. Platforms pick a default when unset. */
+    P elevation(int elevation);
     P paddingAll(int units);
     P paddingTop(int units);
     P paddingRight(int units);

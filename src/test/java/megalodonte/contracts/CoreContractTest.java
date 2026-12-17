@@ -68,6 +68,68 @@ public final class CoreContractTest {
         require(conditional.activeContent().equals(List.of("no")), "False branch must be selected");
         visible.set(true);
         require(conditional.activeContent().equals(List.of("yes")), "True branch must be selected");
+        final class FakeClickable implements ClickableContract<String, FakeClickable> {
+            Runnable action; boolean enabled = true;
+            @Override public String content() { return "icon"; }
+            @Override public FakeClickable onClick(Runnable value) { action = value; return this; }
+            @Override public void setOnClick(Runnable value) { action = value; }
+            @Override public Runnable getOnClick() { return action; }
+            @Override public void setEnabled(boolean value) { enabled = value; }
+            @Override public boolean isEnabled() { return enabled; }
+        }
+        int[] clicks = {0};
+        FakeClickable clickable = new FakeClickable().onClick(() -> clicks[0]++);
+        clickable.performClick();
+        clickable.setEnabled(false);
+        clickable.performClick();
+        require(clicks[0] == 1 && clickable.content().equals("icon"),
+                "Clickable must run its callback only while enabled");
+        new FakeClickable().performClick();
+        final class FakeGradientProps implements GradientBackgroundContract<FakeGradientProps> {
+            megalodonte.common_platform.LinearGradient gradient;
+            @Override public FakeGradientProps bgGradient(megalodonte.common_platform.LinearGradient value) { gradient = value; return this; }
+            @Override public megalodonte.common_platform.LinearGradient getBgGradient() { return gradient; }
+        }
+        FakeGradientProps gradientProps = new FakeGradientProps();
+        require(!gradientProps.hasBgGradient(), "Props start without a gradient");
+        gradientProps.bgGradient(-90, "#07529B", "#00345F");
+        require(gradientProps.hasBgGradient() && gradientProps.getBgGradient().angle() == 270
+                        && gradientProps.getBgGradient().colors().equals(List.of("#07529B", "#00345F"))
+                        && gradientProps.getBgGradient().equals(megalodonte.common_platform.LinearGradient.vertical("#07529B", "#00345F")),
+                "Gradient must normalize its angle and keep its colors");
+        boolean rejected = false;
+        try { megalodonte.common_platform.LinearGradient.of(30, "#000", "#FFF"); } catch (IllegalArgumentException expected) { rejected = true; }
+        require(rejected, "Gradient angle must be a multiple of 45");
+        rejected = false;
+        try { megalodonte.common_platform.LinearGradient.horizontal("#000"); } catch (IllegalArgumentException expected) { rejected = true; }
+        require(rejected, "Gradient needs at least two colors");
+        final class FakeShapeProps implements ShapePropsContract<FakeShapeProps> {
+            String bg, border; int width, radius; megalodonte.common_platform.LinearGradient gradient;
+            @Override public FakeShapeProps bgColor(String value) { bg = value; return this; }
+            @Override public FakeShapeProps borderColor(String value) { border = value; return this; }
+            @Override public FakeShapeProps borderWidth(int value) { width = value; return this; }
+            @Override public FakeShapeProps borderRadius(int value) { radius = value; return this; }
+            @Override public FakeShapeProps bgGradient(megalodonte.common_platform.LinearGradient value) { gradient = value; return this; }
+            @Override public megalodonte.common_platform.LinearGradient getBgGradient() { return gradient; }
+            @Override public String getBgColor() { return bg; }
+            @Override public String getBorderColor() { return border; }
+            @Override public int getBorderWidth() { return width; }
+            @Override public int getBorderRadius() { return radius; }
+        }
+        FakeShapeProps shape = new FakeShapeProps().bgColor("#EEF2F7").borderRadius(14).bgGradient("#FFF", "#000");
+        require(shape.getBgColor().equals("#EEF2F7") && shape.getBorderRadius() == 14 && shape.hasBgGradient(),
+                "Shape props must keep fill, radius and gradient");
+        List<String> visited = new ArrayList<>();
+        ScreenContextContract screenContext = new ScreenContextContract() {
+            @Override public void navigate(String path) { visited.add(path); }
+            @Override public void navigateAndCloseOthers(String path) { visited.clear(); visited.add(path); }
+            @Override public java.util.Map<String, String> getParams() { return java.util.Map.of("id", "42"); }
+        };
+        screenContext.navigate("HOME");
+        screenContext.navigate("DETAILS/42");
+        screenContext.navigateAndCloseOthers("SYNC");
+        require(visited.equals(List.of("SYNC")) && screenContext.getParams().get("id").equals("42"),
+                "Screen context contract must expose navigation and route params");
         RefContract<String> reference = new RefContract<>() {
             private String current;
             @Override public String current() { return current; }

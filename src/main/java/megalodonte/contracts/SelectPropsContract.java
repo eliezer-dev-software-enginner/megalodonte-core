@@ -4,6 +4,10 @@ package megalodonte.contracts;
 public interface SelectPropsContract<P> {
     P searchable();
     P disable();
+    /** Expands the selection control to the width offered by its parent.
+     * @return this props object for fluent configuration
+     */
+    P fillWidth();
     P bgColor(String color);
     P borderColor(String color);
     P borderWidth(int width);
