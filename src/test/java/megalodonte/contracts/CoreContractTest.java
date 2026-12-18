@@ -68,6 +68,20 @@ public final class CoreContractTest {
         require(conditional.activeContent().equals(List.of("no")), "False branch must be selected");
         visible.set(true);
         require(conditional.activeContent().equals(List.of("yes")), "True branch must be selected");
+        int[] placeholders = {0};
+        java.util.function.Supplier<String> emptyCard = () -> "vazio" + (++placeholders[0]);
+        require(EmptyStateContract.visibleContent(List.of("a", "b"), emptyCard).equals(List.of("a", "b"))
+                && placeholders[0] == 0, "Items must be shown without building the placeholder");
+        require(EmptyStateContract.visibleContent(List.of(), emptyCard).equals(List.of("vazio1")),
+                "An empty list must show the placeholder");
+        require(EmptyStateContract.visibleContent(List.of(), emptyCard).equals(List.of("vazio2")),
+                "The placeholder must be built again each time the list is empty");
+        require(EmptyStateContract.visibleContent(List.<String>of(), null).isEmpty(),
+                "Without a factory an empty list must show nothing");
+        try {
+            EmptyStateContract.visibleContent(List.<String>of(), () -> null);
+            throw new AssertionError("A null placeholder must be rejected");
+        } catch (NullPointerException expected) { }
         final class FakeClickable implements ClickableContract<String, FakeClickable> {
             Runnable action; boolean enabled = true;
             @Override public String content() { return "icon"; }
