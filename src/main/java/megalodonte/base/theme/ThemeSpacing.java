@@ -19,9 +19,35 @@ public record ThemeSpacing(
         int lg,
         int xl
 ) {
+    /**
+     * Extra-small spacing, scaled by the current {@link ScaleProvider} factor on every call.
+     *
+     * @return the scaled value in pixels, rounded to the nearest integer
+     */
     @Override public int xs() { return ScaleProvider.scale(xs); }
+    /**
+     * Small spacing, scaled by the current {@link ScaleProvider} factor on every call.
+     *
+     * @return the scaled value in pixels, rounded to the nearest integer
+     */
     @Override public int sm() { return ScaleProvider.scale(sm); }
+    /**
+     * Medium spacing, scaled by the current {@link ScaleProvider} factor on every call
+     * (16 at factor 1.25 returns 20).
+     *
+     * @return the scaled value in pixels, rounded to the nearest integer
+     */
     @Override public int md() { return ScaleProvider.scale(md); }
+    /**
+     * Large spacing, scaled by the current {@link ScaleProvider} factor on every call.
+     *
+     * @return the scaled value in pixels, rounded to the nearest integer
+     */
     @Override public int lg() { return ScaleProvider.scale(lg); }
+    /**
+     * Extra-large spacing, scaled by the current {@link ScaleProvider} factor on every call.
+     *
+     * @return the scaled value in pixels, rounded to the nearest integer
+     */
     @Override public int xl() { return ScaleProvider.scale(xl); }
 }
